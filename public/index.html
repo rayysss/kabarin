@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kabarin: kabar gunung, gempa, dan tanah untuk lokasimu</title>
+<meta name="description" content="Pantau status gunung api, gempa bumi, dan prakiraan gerakan tanah untuk rumah, sekolah, dan tempat penting lainnya. Data: MAGMA Indonesia, PVMBG.">
+<meta name="theme-color" content="#1B2320">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/vendor/font/400.css">
+<link rel="stylesheet" href="/vendor/font/700.css">
+<link rel="stylesheet" href="/vendor/font/800.css">
+<link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="/styles.css">
+<script src="/vendor/leaflet/leaflet.js" defer></script>
+<script src="/app.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#lokasi">Langsung ke lokasi</a>
+<header class="top">
+  <div class="wrap top-row">
+    <a class="brand" href="/">
+      <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M3 24 L11 8 L14 12 L17 8 L25 24 Z" fill="currentColor"/><path d="M11 8 Q14 3 17 8" fill="none" stroke="#E8771A" stroke-width="2.5" stroke-linecap="round"/></svg>
+      Kabarin
+    </a>
+    <nav aria-label="Menu utama">
+      <a href="#lokasi">Lokasi</a>
+      <a href="#siaga">Siaga</a>
+    </nav>
+    <span id="updated" class="muted small"></span>
+  </div>
+</header>
+<div id="banner" role="status" hidden></div>
+
+<main class="wrap layout">
+  <aside id="lokasi" class="side">
+    <h1>Apakah tempatmu aman hari ini?</h1>
+    <p class="muted">Simpan rumah, sekolah, atau tempat penting lainnya. Lokasi hanya disimpan di perangkat ini.</p>
+    <ul id="places" class="places"></ul>
+    <button id="add" class="dashed" type="button">Tambah lokasi</button>
+  </aside>
+
+  <section id="detail" class="detail" aria-live="polite" hidden>
+    <div id="map" class="map" role="region" aria-label="Peta lokasi terpilih"></div>
+    <div id="status" class="panel"></div>
+    <div id="zones" class="panel zones-panel"></div>
+    <div class="grid2">
+      <div id="quake" class="panel small-panel"></div>
+      <div id="land" class="panel small-panel"></div>
+    </div>
+    <div class="actions">
+      <button id="notify" type="button" class="primary"></button>
+      <button id="remove" type="button" class="ghost">Hapus lokasi ini</button>
+    </div>
+    <p id="notify-note" class="muted small"></p>
+  </section>
+</main>
+
+<section id="siaga" class="wrap siaga" aria-labelledby="siaga-h">
+  <h2 id="siaga-h">Siaga, bisa dibuka tanpa sinyal</h2>
+  <div class="siaga-row">
+    <div class="numbers-box">
+      <h3>Nomor darurat</h3>
+      <div class="numbers">
+        <a class="num urgent" href="tel:112"><b>112</b>Darurat</a>
+        <a class="num" href="tel:117"><b>117</b>BNPB</a>
+        <a class="num" href="tel:115"><b>115</b>Basarnas</a>
+        <a class="num" href="tel:119"><b>119</b>Ambulans</a>
+        <a class="num" href="tel:113"><b>113</b>Pemadam</a>
+        <a class="num" href="tel:110"><b>110</b>Polisi</a>
+      </div>
+    </div>
+    <div class="guides">
+      <h3>Panduan kesiapsiagaan</h3>
+      <details open><summary>Erupsi gunung api</summary><ol>
+        <li>Jauhi radius bahaya yang disebut dalam rekomendasi PVMBG.</li>
+        <li>Pakai masker dan kacamata saat hujan abu.</li>
+        <li>Ikuti jalur dan titik kumpul evakuasi dari BPBD.</li>
+        <li>Siapkan tas siaga: dokumen, obat, air, senter.</li></ol></details>
+      <details><summary>Gempa bumi</summary><ol>
+        <li>Merunduk, lindungi kepala, dan berpegangan.</li>
+        <li>Jauhi kaca, lemari, dan benda gantung.</li>
+        <li>Setelah guncangan berhenti, keluar ke tempat terbuka.</li>
+        <li>Waspadai gempa susulan.</li></ol></details>
+      <details><summary>Gerakan tanah dan longsor</summary><ol>
+        <li>Perhatikan retakan tanah dan air keruh di lereng.</li>
+        <li>Saat hujan deras lama, jauhi tebing dan lereng.</li>
+        <li>Segera mengungsi bila terdengar gemuruh.</li>
+        <li>Laporkan tanda bahaya ke BPBD atau perangkat desa.</li></ol></details>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap foot muted small">
+  <p>Sumber data: MAGMA Indonesia, PVMBG. Kabarin bukan kanal peringatan resmi PVMBG. Ikuti arahan PVMBG, BPBD, dan petugas setempat.</p>
+  <p>Peta © kontributor OpenStreetMap. Pencarian alamat: Nominatim.</p>
+</footer>
+
+<dialog id="add-dialog" aria-labelledby="add-h">
+  <form id="add-form" method="dialog">
+    <h2 id="add-h">Tambah lokasi</h2>
+    <label for="place-name">Nama lokasi</label>
+    <input id="place-name" required maxlength="40" placeholder="Contoh: Rumah Ibu" autocomplete="off">
+    <label for="place-q">Cari alamat atau nama tempat</label>
+    <div class="search">
+      <input id="place-q" type="search" maxlength="120" placeholder="Contoh: Ngaglik, Sleman" autocomplete="off">
+      <button id="search" type="button">Cari</button>
+    </div>
+    <button id="gps" type="button" class="ghost">Pakai lokasi saya sekarang</button>
+    <ul id="results" class="results" aria-label="Hasil pencarian"></ul>
+    <p id="picked" class="muted small" aria-live="polite">Belum ada titik lokasi dipilih.</p>
+    <div class="actions">
+      <button type="button" id="cancel" class="ghost">Batal</button>
+      <button type="submit" id="save" class="primary" disabled>Simpan lokasi</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>

@@ -1,0 +1,11 @@
+{
+  "name": "Kabarin",
+  "short_name": "Kabarin",
+  "description": "Kabar resmi gunung, gempa, dan tanah untuk lokasi yang penting bagimu.",
+  "lang": "id",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#EEF1EF",
+  "theme_color": "#1B2320",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }]
+}

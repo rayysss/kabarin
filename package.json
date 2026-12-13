@@ -1,0 +1,21 @@
+{
+  "name": "kabarin",
+  "version": "0.1.0",
+  "description": "Kabar resmi gunung, gempa, dan tanah untuk lokasi yang penting bagimu. Data: MAGMA Indonesia, PVMBG.",
+  "license": "MIT",
+  "type": "module",
+  "private": true,
+  "engines": {
+    "node": ">=22.9"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env server.js",
+    "test": "node --test",
+    "vapid": "web-push generate-vapid-keys"
+  },
+  "dependencies": {
+    "@fontsource/plus-jakarta-sans": "^5.3.1",
+    "leaflet": "^1.9.4",
+    "web-push": "^3.6.7"
+  }
+}

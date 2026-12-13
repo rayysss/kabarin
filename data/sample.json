@@ -1,0 +1,24 @@
+{
+  "source": "MAGMA Indonesia, PVMBG",
+  "volcanoes": [
+    { "id": "MER", "name": "G. Merapi", "lat": -7.5407, "lon": 110.4457, "level": 3, "status": "Level III (Siaga)", "since": "2020-11-05", "publishedAt": "2026-12-12", "recommendation": "DATA CONTOH.\n1. Teks ini akan diganti rekomendasi resmi PVMBG dari laporan aktivitas (VAR) terbaru.\n2. Rekomendasi ditampilkan apa adanya, tanpa diubah.", "reportUrl": "https://magma.esdm.go.id" },
+    { "id": "SIN", "name": "G. Sinabung", "lat": 3.17, "lon": 98.392, "level": 2, "status": "Level II (Waspada)", "since": "2026-01-01", "publishedAt": "2026-12-12", "recommendation": "DATA CONTOH. Teks ini akan diganti rekomendasi resmi PVMBG.", "reportUrl": "https://magma.esdm.go.id" },
+    { "id": "SMR", "name": "G. Semeru", "lat": -8.108, "lon": 112.922, "level": 2, "status": "Level II (Waspada)", "since": "2026-01-01", "publishedAt": "2026-12-12", "recommendation": "DATA CONTOH. Teks ini akan diganti rekomendasi resmi PVMBG.", "reportUrl": "https://magma.esdm.go.id" },
+    { "id": "MRB", "name": "G. Merbabu", "lat": -7.455, "lon": 110.44, "level": 1, "status": "Level I (Normal)", "since": "2026-01-01", "publishedAt": "2026-12-12", "recommendation": "DATA CONTOH. Teks ini akan diganti rekomendasi resmi PVMBG.", "reportUrl": "https://magma.esdm.go.id" }
+  ],
+  "quakes": [
+    { "id": "Q1", "title": "DATA CONTOH: ANALISIS GEOLOGI KEJADIAN GEMPA BUMI DI SELATAN YOGYAKARTA", "magnitude": 5.1, "depthKm": 40, "lat": -8.6, "lon": 110.2, "minutesAgo": 1500, "location": "DATA CONTOH, 90 km BaratDaya Bantul", "tsunami": false, "recommendation": "DATA CONTOH. Teks rekomendasi kajian gempa dari PVMBG.", "reportUrl": "https://magma.esdm.go.id" }
+  ],
+  "ground": [
+    { "id": "G1", "title": "DATA CONTOH: Laporan Tanggapan Gerakan Tanah di Kecamatan Cangkringan, Kabupaten Sleman", "lat": -7.62, "lon": 110.45, "minutesAgo": 4000, "area": "CANGKRINGAN, KABUPATEN SLEMAN", "reportUrl": "https://magma.esdm.go.id" }
+  ],
+  "location": {
+    "provinsi": "DATA CONTOH",
+    "kab_kota": "DATA CONTOH",
+    "volcano": { "namobj": "MERAPI", "indga": 1, "remark": "DATA CONTOH. Keterangan kawasan rawan bencana dari peta PVMBG." },
+    "volcano_advisory": null,
+    "ground_movement": { "unsur": "Menengah", "keterangan": "DATA CONTOH. Keterangan zona kerentanan gerakan tanah dari peta PVMBG." },
+    "earthquake": { "kelas": "Kawasan Rawan Bencana Gempabumi Rendah", "namobj": "DATA CONTOH. Keterangan kawasan rawan gempa bumi." },
+    "tsunami": null
+  }
+}
