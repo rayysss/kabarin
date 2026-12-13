@@ -90,6 +90,4 @@ Untuk demo daring, jalankan di belakang reverse proxy HTTPS. Web Push dan servic
 - Header keamanan: Content-Security-Policy ketat, `nosniff`, `Referrer-Policy`, dan `Permissions-Policy`. Ada juga perlindungan path traversal pada berkas statis.
 - Semua teks dari API dan dari pengguna dimasukkan ke halaman sebagai `textContent`, bukan HTML.
 
-## Penggunaan asisten AI
 
-- **Claude (Anthropic)** dipakai untuk merancang prototype tampilan, menulis kode awal server dan PWA, menyusun tes, serta membuat draf dokumentasi ini. Tim telah meninjau, menjalankan, dan bertanggung jawab atas seluruh kode.
